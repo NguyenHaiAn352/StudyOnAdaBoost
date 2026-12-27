@@ -95,7 +95,7 @@ $$
 Ở đây $y_i'$ và $h_t'(x_i)$ thuộc `{-1,+1}`. Dự đoán cuối cùng dựa trên dấu của tổng có trọng số:
 
 $$
-H(x)=\operatorname{sign}\left(\sum_{t=1}^{T}\alpha_t h_t'(x)\right).
+H(x)=sign\left(\sum_{t=1}^{T}\alpha_t h_t'(x)\right).
 $$
 
 Trong cài đặt nhị phân của dự án, tổng bằng `0` được quy về lớp `0`. Cần xử lý các trường hợp sai số bằng `0` (dừng sớm) và sai số không tốt hơn ngẫu nhiên (không tiếp tục với stump đó). Learning rate điều chỉnh mức đóng góp của từng stump; số vòng thực tế có thể nhỏ hơn `n_estimators` nếu dừng sớm.
@@ -142,11 +142,7 @@ AdaBoost/
 
 ### 4.1. Datasets — Tập dữ liệu
 
-**Covertype:** Bộ dữ liệu gồm **581.012 mẫu và 54 đặc trưng**, với nhãn gốc mô tả 7 loại lớp phủ rừng [3]. Để phù hợp với thuật toán tự cài đặt dạng nhị phân, dự án chuyển nhãn thành:
-
-$$
-y'=\begin{cases}1,&\text{cover type}=1,\\0,&\text{các cover type khác}.\end{cases}
-$$
+**Covertype:** Bộ dữ liệu gồm **581.012 mẫu và 54 đặc trưng**, với nhãn gốc mô tả 7 loại lớp phủ rừng [3]. Để phù hợp với thuật toán tự cài đặt dạng nhị phân, dự án chuyển nhãn thành: 1 đối với Covertype = 1, và 0 đối với các loại Covertype khác.
 
 Covertype được dùng xuyên suốt 4 thí nghiệm. Ngoài thí nghiệm 2 đối chiếu mô hình với tập dữ liệu tăng dần, các thí nghiệm khác được thực hiện với tập training và tập test cố định.
 
@@ -419,7 +415,7 @@ Việc kết hợp đánh giá Accuracy, F1-score và Confusion Matrix giúp cun
 
 ## 7. References — Tài liệu tham khảo
 
-1. Robert Sedgewick và Kevin Wayne, _Multiplicative Weights_, tài liệu bài giảng **99MultiplicativeWeights.pdf**, về pseudocode cho AdaBoost đơn giản.
+1. Robert Sedgewick và Kevin Wayne, COS226's _Multiplicative Weights_, về pseudocode cho AdaBoost đơn giản.
 2. https://www.geeksforgeeks.org/machine-learning/implementing-the-adaboost-algorithm-from-scratch/, về tham khảo code cách implement Standard AdaBoost.
 3. Scikit-learn, _Breast Cancer Wisconsin dataset_, `sklearn.datasets.load_breast_cancer`: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html
 4. Scikit-learn, _Covertype dataset_, `sklearn.datasets.fetch_covtype`: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_covtype.html
